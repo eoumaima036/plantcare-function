@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI - Reconnaissance de Plantes</title>
+    <link rel="stylesheet" href="styles.css?v=2.0">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 PlantCare AI</h1>
+            <p class="subtitle">L'expertise botanique à portée de main</p>
+        </header>
+
+        <main>
+            <!-- Section Upload -->
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg" hidden>
+                    <div class="upload-area" id="uploadArea">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Déposez votre image de plante</h3>
+                        <p>ou cliquez pour sélectionner une photo</p>
+                        <p class="file-types">Formats acceptés: PNG, JPG, JPEG</p>
+                    </div>
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <img id="previewImage" src="" alt="Aperçu">
+                        <button class="btn-remove" id="removeImage">✕</button>
+                    </div>
+                </div>
+                <button class="btn-primary" id="analyzeBtn" disabled>
+                    <span id="btnText">🔍 Analyser la plante</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Section Résultats -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <h2>Résultats de l'analyse</h2>
+                    
+                    <!-- Informations de base -->
+                    <div class="result-header">
+                        <div class="plant-info">
+                            <h3 id="plantName">-</h3>
+                            <span class="badge" id="healthStatus">-</span>
+                        </div>
+                        <div class="confidence">
+                            <span class="confidence-label">Confiance:</span>
+                            <span class="confidence-value" id="confidence">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Fiche de conseils -->
+                    <div class="care-sheet">
+                        <h4>📋 Fiche de conseils d'entretien</h4>
+                        
+                        <div class="care-item">
+                            <span class="care-icon">💧</span>
+                            <div>
+                                <strong>Fréquence d'arrosage:</strong>
+                                <p id="wateringFrequency">-</p>
+                            </div>
+                        </div>
+
+                        <div class="care-item">
+                            <span class="care-icon">☀️</span>
+                            <div>
+                                <strong>Exposition:</strong>
+                                <p id="exposure">-</p>
+                            </div>
+                        </div>
+
+                        <div class="care-item">
+                            <span class="care-icon">🌡️</span>
+                            <div>
+                                <strong>Température idéale:</strong>
+                                <p id="temperature">-</p>
+                            </div>
+                        </div>
+
+                        <div class="care-item">
+                            <span class="care-icon">⚠️</span>
+                            <div>
+                                <strong>Toxicité:</strong>
+                                <p id="toxicity">-</p>
+                            </div>
+                        </div>
+
+                        <div class="care-item tips">
+                            <span class="care-icon">💡</span>
+                            <div>
+                                <strong>Conseils pratiques:</strong>
+                                <ul id="careTips"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" id="newAnalysis">✨ Nouvelle analyse</button>
+                </div>
+            </section>
+
+            <!-- Section Historique (optionnel) -->
+            <section class="history-section" id="historySection" style="display: none;">
+                <h2>Historique des analyses</h2>
+                <div id="historyList"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>🌱 PlantCare AI - L'intelligence artificielle au service de vos plantes</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Projet Cloud Azure</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

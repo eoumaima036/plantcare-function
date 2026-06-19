@@ -1,0 +1,22 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "name": "myBlob",
+      "type": "blobTrigger",
+      "direction": "in",
+      "path": "plant-images/{name}",
+      "connection": "AzureWebJobsStorage"
+    },
+    {
+      "type": "cosmosDB",
+      "direction": "out",
+      "name": "outputDocument",
+      "databaseName": "plantcare-db",
+      "collectionName": "analyses",
+      "connectionStringSetting": "COSMOS_DB_CONNECTION_STRING",
+      "createIfNotExists": true
+    }
+  ]
+}
+

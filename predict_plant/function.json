@@ -1,0 +1,28 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "authLevel": "anonymous",
+      "type": "httpTrigger",
+      "direction": "in",
+      "name": "req",
+      "methods": ["get", "post", "options"],
+      "route": "predict_plant"
+    },
+    {
+      "type": "http",
+      "direction": "out",
+      "name": "$return"
+    },
+    {
+      "type": "cosmosDB",
+      "direction": "out",
+      "name": "outputDocument",
+      "databaseName": "plantcare-db",
+      "containerName": "analyses",
+      "connectionStringSetting": "COSMOS_DB_CONNECTION_STRING",
+      "partitionKey": "/id",
+      "createIfNotExists": true
+    }
+  ]
+}
